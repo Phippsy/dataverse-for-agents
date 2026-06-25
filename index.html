@@ -175,27 +175,54 @@
 
         /* Speech-act compare button + modal */
         .speech-acts-compare-btn {
-            margin-top: 18px; width: 100%;
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 10px 14px;
-            background: var(--surface); border: 1px dashed var(--border);
-            border-radius: var(--radius-sm); color: var(--text-secondary);
-            font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
-            cursor: pointer; transition: all 0.2s ease;
+            margin-top: 22px; width: 100%;
+            position: relative;
+            display: inline-flex; align-items: center; gap: 12px;
+            padding: 14px 18px;
+            background: linear-gradient(135deg, var(--purple) 0%, #4f46e5 100%);
+            border: none; border-radius: var(--radius-sm);
+            color: white;
+            font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600;
+            letter-spacing: -0.01em;
+            cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
             text-align: left;
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25), 0 1px 2px rgba(0,0,0,0.04);
         }
+        .speech-acts-compare-btn::before {
+            content: ''; position: absolute; left: 14px; top: 50%;
+            width: 8px; height: 8px; border-radius: 50%; background: #c7d2fe;
+            transform: translateY(-50%);
+            box-shadow: 0 0 0 0 rgba(199, 210, 254, 0.7);
+            animation: comparePulse 2.4s cubic-bezier(0.66, 0, 0, 1) infinite;
+        }
+        @keyframes comparePulse {
+            0% { box-shadow: 0 0 0 0 rgba(199, 210, 254, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(199, 210, 254, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(199, 210, 254, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .speech-acts-compare-btn::before { animation: none; }
+        }
+        .speech-acts-compare-btn > svg { display: none; }
+        .speech-acts-compare-btn > span:first-of-type { padding-left: 18px; }
         .speech-acts-compare-btn:hover {
-            border-color: var(--purple); border-style: solid;
-            background: var(--purple-soft); color: var(--purple);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.32), 0 2px 4px rgba(0,0,0,0.05);
         }
         .speech-acts-compare-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
-        .speech-acts-compare-btn:active { transform: scale(0.985); }
-        .speech-acts-compare-btn svg { flex-shrink: 0; opacity: 0.7; }
+        .speech-acts-compare-btn:active { transform: translateY(0) scale(0.99); }
         .speech-acts-compare-hint {
             margin-left: auto; font-family: var(--font-mono); font-size: 0.66rem;
-            color: var(--text-muted); letter-spacing: 0.04em;
+            color: rgba(255, 255, 255, 0.82); letter-spacing: 0.06em;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 8px; border-radius: 100px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.15);
         }
-        .speech-acts-compare-btn:hover .speech-acts-compare-hint { color: var(--purple); opacity: 0.75; }
+        .speech-acts-compare-hint::after {
+            content: '→'; font-family: var(--font-sans); font-size: 0.78rem; opacity: 0.85;
+        }
+        .speech-acts-compare-btn:hover .speech-acts-compare-hint { background: rgba(255, 255, 255, 0.18); color: white; }
 
         .sa-modal-backdrop {
             position: fixed; inset: 0; z-index: 200;
@@ -924,18 +951,302 @@
         .source-dot.external { background: #8b5cf6; }
 
         /* CONCEPT TOOLTIPS */
-        .concept-trigger { cursor: help; border-bottom: 1px dashed var(--text-muted); }
-        .concept-trigger::after { content: '?'; display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; font-size: 0.6rem; font-weight: 700; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 50%; color: var(--text-muted); margin-left: 4px; vertical-align: super; }
+        .concept-trigger { cursor: pointer; border-bottom: 1px dashed var(--accent); color: var(--accent); transition: background 0.15s, border-color 0.15s; }
+        .concept-trigger:hover, .concept-trigger:focus-visible { background: var(--accent-soft); outline: none; }
+        .concept-trigger::after { content: '+'; display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; font-size: 0.78rem; font-weight: 500; line-height: 1; background: var(--accent); border: 1px solid var(--accent); border-radius: 50%; color: white; margin-left: 4px; vertical-align: super; }
         .concept-popover { display: none; }
         .concept-popover .concept-source { font-size: 0.65rem; font-family: var(--font-mono); color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border-subtle); display: block; }
 
         .concept-popover .cp-title { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
         .concept-popover .cp-title .concept-icon { display: inline-flex; width: 20px; height: 20px; border-radius: 4px; align-items: center; justify-content: center; font-size: 0.7rem; margin-right: 6px; vertical-align: middle; }
         .concept-popover .cp-body { display: block; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+        .concept-popover .cp-cta {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 6px; padding: 6px 10px;
+            background: var(--accent-soft); color: var(--accent);
+            font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600;
+            border-radius: var(--radius-sm); border: 1px solid var(--accent);
+            cursor: pointer; pointer-events: auto;
+            transition: background 0.15s;
+        }
+        .concept-popover .cp-cta:hover { background: var(--accent); color: white; }
 
         /* Popover shown via JS */
         .concept-popover.visible { display: block; position: fixed; width: 320px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 20px; z-index: 300; animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
         @keyframes popIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ============================================================
+           CONCEPT DEEP-DIVE DRAWER (off-canvas right)
+           ============================================================ */
+        .cd-overlay {
+            position: fixed; inset: 0; z-index: 250;
+            background: rgba(26, 29, 35, 0.45);
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cd-overlay.open { opacity: 1; pointer-events: auto; }
+        .cd-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0;
+            width: 560px; max-width: 100vw;
+            background: var(--surface); border-left: 1px solid var(--border);
+            box-shadow: -16px 0 48px rgba(26, 29, 35, 0.12);
+            z-index: 260;
+            display: flex; flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cd-drawer.open { transform: translateX(0); }
+        @media (prefers-reduced-motion: reduce) {
+            .cd-overlay, .cd-drawer { transition: none; }
+        }
+        @media (max-width: 640px) {
+            .cd-drawer { width: 100%; }
+        }
+        .cd-header {
+            flex-shrink: 0;
+            padding: 24px 28px 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+        }
+        .cd-eyebrow {
+            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 8px;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .cd-eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .cd-title {
+            font-size: 1.4rem; font-weight: 600; line-height: 1.25;
+            letter-spacing: -0.025em; color: var(--text-primary);
+        }
+        .cd-subtitle {
+            font-size: 0.86rem; color: var(--text-secondary);
+            margin-top: 8px; line-height: 1.55;
+        }
+        .cd-close {
+            flex-shrink: 0;
+            width: 34px; height: 34px; border-radius: 50%;
+            border: 1px solid var(--border); background: var(--surface);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: var(--text-secondary);
+            transition: background 0.15s, color 0.15s;
+        }
+        .cd-close:hover { background: var(--surface-alt); color: var(--text-primary); }
+        .cd-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .cd-body { flex: 1; overflow-y: auto; padding: 24px 28px 40px; }
+        .cd-section { margin-bottom: 28px; }
+        .cd-section:last-child { margin-bottom: 0; }
+        .cd-section-label {
+            font-family: var(--font-mono); font-size: 0.62rem; font-weight: 500;
+            color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 10px; display: block;
+        }
+        .cd-body p { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 12px; }
+        .cd-body p:last-child { margin-bottom: 0; }
+        .cd-body strong { color: var(--text-primary); font-weight: 600; }
+        .cd-body em { color: var(--text-primary); font-style: italic; }
+        .cd-body code {
+            font-family: var(--font-mono); font-size: 0.82em;
+            background: var(--surface-alt); padding: 1px 6px;
+            border-radius: 4px; border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        .cd-callout {
+            border-left: 3px solid var(--accent);
+            background: var(--accent-soft);
+            padding: 16px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 16px 0;
+        }
+        .cd-callout p { font-size: 0.85rem; color: var(--text-primary); margin-bottom: 0; line-height: 1.6; }
+        .cd-callout-label {
+            font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600;
+            color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+            margin-bottom: 6px; display: block;
+        }
+
+        .cd-example {
+            background: var(--text-primary); color: #e9ecef;
+            padding: 16px 18px; border-radius: var(--radius-sm);
+            font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.7;
+            margin: 12px 0;
+            overflow-x: auto;
+        }
+        .cd-example .ex-speaker { color: #94a3b8; }
+        .cd-example .ex-utterance { color: #f1f5f9; }
+        .cd-example .ex-comment { color: #64748b; font-style: italic; }
+        .cd-example .ex-result { color: #86efac; }
+        .cd-example .ex-key { color: #c4b5fd; }
+
+        .cd-related {
+            display: flex; flex-wrap: wrap; gap: 8px;
+        }
+        .cd-related-chip {
+            font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500;
+            color: var(--text-primary);
+            background: var(--surface-alt); border: 1px solid var(--border);
+            padding: 6px 12px; border-radius: 100px;
+            cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .cd-related-chip::before {
+            content: '→'; font-family: var(--font-mono); font-size: 0.85em;
+            color: var(--text-muted);
+        }
+        .cd-related-chip:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+        .cd-related-chip:hover::before { color: var(--accent); }
+        .cd-related-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        .cd-sources {
+            background: var(--surface-alt); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm); padding: 14px 18px;
+        }
+        .cd-source-item {
+            font-size: 0.82rem; line-height: 1.55;
+            padding: 8px 0; border-bottom: 1px dashed var(--border);
+            display: flex; gap: 10px;
+        }
+        .cd-source-item:last-child { border-bottom: none; }
+        .cd-source-year {
+            font-family: var(--font-mono); font-size: 0.72rem;
+            color: var(--text-muted); flex-shrink: 0; width: 42px;
+        }
+        .cd-source-body { flex: 1; }
+        .cd-source-body a {
+            color: var(--accent); text-decoration: none;
+            border-bottom: 1px dotted transparent; transition: border-color 0.15s;
+        }
+        .cd-source-body a:hover { border-bottom-color: var(--accent); }
+        .cd-source-body a::after { content: ' ↗'; font-size: 0.85em; opacity: 0.6; }
+        .cd-source-author { color: var(--text-muted); font-size: 0.76rem; display: block; margin-top: 2px; }
+
+        .cd-where {
+            display: grid; gap: 10px;
+        }
+        .cd-where-item {
+            display: flex; gap: 12px; align-items: flex-start;
+            padding: 10px 14px;
+            background: var(--surface); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+        }
+        .cd-where-num {
+            font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+            color: var(--accent); background: var(--accent-soft);
+            padding: 2px 7px; border-radius: 100px;
+            flex-shrink: 0;
+        }
+        .cd-where-text { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+
+        /* Inline primer chip used in section subtitles */
+        .primer-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
+            color: var(--text-muted); background: var(--surface);
+            padding: 3px 8px 3px 6px; border-radius: 100px;
+            border: 1px solid var(--border);
+            margin-left: 6px; cursor: pointer; vertical-align: middle;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+        .primer-chip::before {
+            content: ''; width: 5px; height: 5px; border-radius: 50%;
+            background: var(--accent);
+        }
+        .primer-chip:hover, .primer-chip:focus-visible { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); outline: none; }
+
+        /* Language/Action primer card (Decision Strategy section) */
+        .la-primer {
+            margin-top: 24px;
+            background: linear-gradient(135deg, var(--purple-soft) 0%, rgba(238, 242, 255, 0.6) 100%);
+            border: 1px solid var(--purple);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+        }
+        @media (max-width: 720px) { .la-primer { grid-template-columns: 1fr; } }
+        .la-primer-eyebrow {
+            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
+            color: var(--purple); letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .la-primer-title { font-size: 1.05rem; font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 8px; }
+        .la-primer-body { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
+        .la-primer-body strong { color: var(--text-primary); }
+        .la-primer-cta {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 16px; border-radius: var(--radius-sm);
+            background: var(--purple); color: white; border: none;
+            font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600;
+            cursor: pointer; transition: background 0.15s, transform 0.15s;
+            white-space: nowrap;
+        }
+        .la-primer-cta:hover { background: #4f46e5; transform: translateY(-1px); }
+        .la-primer-cta:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+        .la-primer-cta::after { content: '→'; font-family: var(--font-mono); }
+
+        /* Experience layer enhancements */
+        .exp-intro-card {
+            margin-bottom: 20px;
+            padding: 18px 22px;
+            background: var(--surface-alt); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius); border-left: 3px solid var(--accent);
+        }
+        .exp-intro-card-label {
+            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500;
+            color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .exp-intro-card p {
+            font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; margin: 0;
+        }
+        .exp-intro-card strong { color: var(--text-primary); }
+        .dept-column {
+            display: flex; flex-direction: column; gap: 6px;
+            padding: 14px 12px;
+            background: var(--surface); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .dept-column:hover { border-color: var(--border); box-shadow: var(--shadow-sm); }
+        .dept-header {
+            font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+            color: var(--text-primary);
+            padding: 0 0 10px 0; margin-bottom: 4px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .dept-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 22px; height: 22px; border-radius: 6px;
+            background: var(--accent-soft); color: var(--accent);
+            flex-shrink: 0;
+        }
+        .dept-icon svg { width: 13px; height: 13px; }
+        .dept-column[data-tone="purple"] .dept-icon { background: var(--purple-soft); color: var(--purple); }
+        .dept-column[data-tone="warning"] .dept-icon { background: var(--warning-soft); color: #d97706; }
+        .dept-column[data-tone="decision"] .dept-icon { background: var(--decision-soft); color: var(--decision); }
+        .dept-column[data-tone="pink"] .dept-icon { background: #fce7f3; color: #db2777; }
+        .dept-column[data-tone="indigo"] .dept-icon { background: #e0e7ff; color: #4f46e5; }
+        .dept-column[data-tone="teal"] .dept-icon { background: #ccfbf1; color: #0d9488; }
+        .dept-column[data-tone="slate"] .dept-icon { background: var(--surface-alt); color: var(--text-secondary); }
+        .activity-chip {
+            font-size: 0.74rem; padding: 8px 11px; border-radius: var(--radius-sm);
+            background: var(--surface); border: 1px solid var(--border-subtle);
+            color: var(--text-primary); cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .activity-chip::before {
+            content: ''; width: 4px; height: 4px; border-radius: 50%;
+            background: var(--text-muted); opacity: 0.4; flex-shrink: 0;
+            transition: background 0.15s, opacity 0.15s;
+        }
+        .activity-chip:hover, .activity-chip:focus-visible { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); transform: translateX(2px); outline: none; }
+        .activity-chip:hover::before, .activity-chip:focus-visible::before { background: var(--accent); opacity: 1; }
+        .activity-chip.highlight { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 500; }
+        .activity-chip.highlight::before { background: var(--accent); opacity: 1; }
 
         /* INFO PANEL */
         .info-panel { position: fixed; right: -400px; top: 0; bottom: 0; width: 380px; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-lg); z-index: 200; transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1); overflow-y: auto; padding: 32px; }
@@ -989,6 +1300,20 @@
         <button class="info-panel-close" onclick="closePanel()" aria-label="Close panel">&times;</button>
         <div id="infoPanelContent"></div>
     </div>
+
+    <!-- Concept Deep-Dive drawer -->
+    <div class="cd-overlay" id="cdOverlay" onclick="closeConceptDrawer()" aria-hidden="true"></div>
+    <aside class="cd-drawer" id="cdDrawer" role="dialog" aria-modal="true" aria-labelledby="cdTitle" aria-hidden="true">
+        <div class="cd-header">
+            <div style="min-width: 0;">
+                <div class="cd-eyebrow" id="cdEyebrow"><span class="cd-eyebrow-dot"></span><span id="cdEyebrowText">Concept</span></div>
+                <h2 class="cd-title" id="cdTitle">Concept title</h2>
+                <p class="cd-subtitle" id="cdSubtitle"></p>
+            </div>
+            <button type="button" class="cd-close" onclick="closeConceptDrawer()" aria-label="Close concept drawer">&times;</button>
+        </div>
+        <div class="cd-body" id="cdBody"></div>
+    </aside>
 
     <!-- Worked Example walkthrough overlay -->
     <div class="wt-overlay" id="walkthroughOverlay" onclick="if(event.target===this) closeWalkthrough()" aria-hidden="true">
@@ -1888,7 +2213,7 @@
                     <span class="overview-chip" style="font-style: italic;">humans + agents perform activities</span>
                 </div>
             </div>
-            <div class="overview-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M4 10l4 4 4-4"/></svg>informed by decisions</div>
+            <div class="overview-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14V2M4 6l4-4 4 4"/></svg>informed by decisions</div>
             <div class="overview-layer" onclick="switchToDetail('decisions')">
                 <div class="overview-layer-label">
                     <span class="overview-layer-number">LAYER 02</span>
@@ -1905,7 +2230,7 @@
                     <span class="overview-chip" style="font-style: italic;">classify then act</span>
                 </div>
             </div>
-            <div class="overview-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M4 10l4 4 4-4"/></svg>state changes trigger workflow</div>
+            <div class="overview-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14V2M4 6l4-4 4 4"/></svg>state changes trigger workflow</div>
             <div class="overview-layer" onclick="switchToDetail('logic')">
                 <div class="overview-layer-label">
                     <span class="overview-layer-number">LAYER 03</span>
@@ -1926,7 +2251,7 @@
                     <span class="overview-chip" style="font-style: italic;">event-driven orchestration</span>
                 </div>
             </div>
-            <div class="overview-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M4 10l4 4 4-4"/></svg>dataverse feeds intelligence engine</div>
+            <div class="overview-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14V2M4 6l4-4 4 4"/></svg>dataverse feeds intelligence engine</div>
             <div class="overview-layer" onclick="switchToDetail('data')">
                 <div class="overview-layer-label">
                     <span class="overview-layer-number">LAYER 04</span>
@@ -1957,22 +2282,26 @@
                 <span class="section-number">01</span>
                 <h2 class="section-title">Experience Layer</h2>
             </div>
-            <p class="section-subtitle">Autonomous within constraints. Optimised <span class="concept-trigger" >business processes<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--accent-soft); color: var(--accent);">B</span>Business Process Management</span><span class="cp-body">BPM uses methods to discover, model, analyse, measure, improve and optimise business processes. A process is a set of coordinated activities producing a business outcome.</span><span class="cp-body">Here, the Experience Layer is where BPM meets the user: each chip represents an atomic activity within a larger process chain.</span><span class="concept-source">Ref: Dumas et al. "Fundamentals of BPM" (2018)</span></span></span>, automated and augmented where possible.</p>
+            <p class="section-subtitle">Autonomous within constraints. Optimised <span class="concept-trigger" data-concept="bpm">business processes<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--accent-soft); color: var(--accent);">B</span>Business Process Management</span><span class="cp-body">BPM uses methods to discover, model, analyse, measure, improve and optimise business processes. A process is a set of coordinated activities producing a business outcome.</span><span class="cp-body">Here, the Experience Layer is where BPM meets the user: each chip represents an atomic activity within a larger process chain.</span><span class="concept-source">Ref: Dumas et al. "Fundamentals of BPM" (2018)</span></span></span>, automated and augmented where possible.</p>
             <div class="layer-card">
+                <div class="exp-intro-card">
+                    <div class="exp-intro-card-label">What is an activity?</div>
+                    <p>Each chip below is one <strong>atomic activity</strong> a person or system can perform inside an operational domain. Read through the lens of speech-act theory, every activity is at root the logging of an <em>utterance</em> - "create case" is an assertive, "respond to enquiry" is most often a commissive, "escalate issue" is a directive aimed at a colleague. <button type="button" class="primer-chip" onclick="openConceptDrawer('language-action')" aria-label="Open Language/Action perspective deep dive">primer: Language/Action perspective</button></p>
+                </div>
                 <div class="activity-grid">
-                    <div class="dept-column"><div class="dept-header">Customer Care</div><div class="activity-chip" onclick="showInfo('customer-care')">Create case</div><div class="activity-chip" onclick="showInfo('customer-care')">Update case</div><div class="activity-chip" onclick="showInfo('customer-care')">Respond to enquiry</div><div class="activity-chip" onclick="showInfo('customer-care')">Log issue</div></div>
-                    <div class="dept-column"><div class="dept-header">Commercial</div><div class="activity-chip" onclick="showInfo('commercial')">Find customer</div><div class="activity-chip" onclick="showInfo('commercial')">Sell to customer</div><div class="activity-chip" onclick="showInfo('commercial')">Maintain relationship</div><div class="activity-chip" onclick="showInfo('commercial')">Call customer</div></div>
-                    <div class="dept-column"><div class="dept-header">Digital</div><div class="activity-chip" onclick="showInfo('digital')">Send email</div><div class="activity-chip" onclick="showInfo('digital')">Create web content</div><div class="activity-chip" onclick="showInfo('digital')">Update web content</div><div class="activity-chip" onclick="showInfo('digital')">Delete web content</div><div class="activity-chip" onclick="showInfo('digital')">Run experiment</div></div>
-                    <div class="dept-column"><div class="dept-header">Marketing</div><div class="activity-chip highlight" onclick="showInfo('marcomms')">Deliver comms</div><div class="activity-chip" onclick="showInfo('marcomms')">Influence behaviour</div><div class="activity-chip" onclick="showInfo('marcomms')">Publish content</div><div class="activity-chip" onclick="showInfo('marcomms')">Design campaign</div></div>
-                    <div class="dept-column"><div class="dept-header">Product</div><div class="activity-chip" onclick="showInfo('product')">Create product</div><div class="activity-chip" onclick="showInfo('product')">Update attributes</div><div class="activity-chip" onclick="showInfo('product')">Manage lifecycle</div></div>
-                    <div class="dept-column"><div class="dept-header">Operations</div><div class="activity-chip" onclick="showInfo('operations')">Distribution</div><div class="activity-chip" onclick="showInfo('operations')">Channel partnerships</div><div class="activity-chip" onclick="showInfo('operations')">Submit form</div></div>
-                    <div class="dept-column"><div class="dept-header">Service</div><div class="activity-chip" onclick="showInfo('service')">Service event</div><div class="activity-chip" onclick="showInfo('service')">Resolve ticket</div><div class="activity-chip" onclick="showInfo('service')">Escalate issue</div></div>
-                    <div class="dept-column"><div class="dept-header">Analytics</div><div class="activity-chip" onclick="showInfo('analytics')">Insight as activity</div><div class="activity-chip" onclick="showInfo('analytics')">Report generation</div><div class="activity-chip" onclick="showInfo('analytics')">Plug-in data points</div></div>
+                    <div class="dept-column" data-tone="warning"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>Customer Care</div><div class="activity-chip" onclick="showInfo('customer-care')">Create case</div><div class="activity-chip" onclick="showInfo('customer-care')">Update case</div><div class="activity-chip" onclick="showInfo('customer-care')">Respond to enquiry</div><div class="activity-chip" onclick="showInfo('customer-care')">Log issue</div></div>
+                    <div class="dept-column" data-tone="decision"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>Commercial</div><div class="activity-chip" onclick="showInfo('commercial')">Find customer</div><div class="activity-chip" onclick="showInfo('commercial')">Sell to customer</div><div class="activity-chip" onclick="showInfo('commercial')">Maintain relationship</div><div class="activity-chip" onclick="showInfo('commercial')">Call customer</div></div>
+                    <div class="dept-column" data-tone="indigo"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>Digital</div><div class="activity-chip" onclick="showInfo('digital')">Send email</div><div class="activity-chip" onclick="showInfo('digital')">Create web content</div><div class="activity-chip" onclick="showInfo('digital')">Update web content</div><div class="activity-chip" onclick="showInfo('digital')">Delete web content</div><div class="activity-chip" onclick="showInfo('digital')">Run experiment</div></div>
+                    <div class="dept-column" data-tone="pink"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>Marketing</div><div class="activity-chip highlight" onclick="showInfo('marcomms')">Deliver comms</div><div class="activity-chip" onclick="showInfo('marcomms')">Influence behaviour</div><div class="activity-chip" onclick="showInfo('marcomms')">Publish content</div><div class="activity-chip" onclick="showInfo('marcomms')">Design campaign</div></div>
+                    <div class="dept-column" data-tone="purple"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>Product</div><div class="activity-chip" onclick="showInfo('product')">Create product</div><div class="activity-chip" onclick="showInfo('product')">Update attributes</div><div class="activity-chip" onclick="showInfo('product')">Manage lifecycle</div></div>
+                    <div class="dept-column" data-tone="teal"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>Operations</div><div class="activity-chip" onclick="showInfo('operations')">Distribution</div><div class="activity-chip" onclick="showInfo('operations')">Channel partnerships</div><div class="activity-chip" onclick="showInfo('operations')">Submit form</div></div>
+                    <div class="dept-column" data-tone="slate"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Service</div><div class="activity-chip" onclick="showInfo('service')">Service event</div><div class="activity-chip" onclick="showInfo('service')">Resolve ticket</div><div class="activity-chip" onclick="showInfo('service')">Escalate issue</div></div>
+                    <div class="dept-column"><div class="dept-header"><span class="dept-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>Analytics</div><div class="activity-chip" onclick="showInfo('analytics')">Insight as activity</div><div class="activity-chip" onclick="showInfo('analytics')">Report generation</div><div class="activity-chip" onclick="showInfo('analytics')">Plug-in data points</div></div>
                 </div>
             </div>
         </section>
 
-        <div class="layer-connector" aria-hidden="true"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 0v34M8 30l4 4 4-4" stroke-linecap="round"/></svg></div>
+        <div class="layer-connector" aria-hidden="true"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 40V6M8 10l4-4 4 4" stroke-linecap="round"/></svg></div>
         <div class="layer-divider" aria-hidden="true"><span>informed by decision engine</span></div>
 
         <section class="section" id="decisions">
@@ -1980,21 +2309,21 @@
                 <span class="section-number">02</span>
                 <h2 class="section-title">Decision Strategy</h2>
             </div>
-            <p class="section-subtitle">According to context, the engine applies strategies based on <span class="concept-trigger" >Speech Act Theory<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--purple-soft); color: var(--purple);">S</span>Searle's Speech Act Taxonomy</span><span class="cp-body">Developed by philosopher John Searle (1976), building on J.L. Austin's "How to Do Things with Words" (1962). Speech acts classify utterances by illocutionary force: what the speaker accomplishes.</span><span class="cp-body">In information systems, this models how business communications create commitments between agents (the Language/Action Perspective, Winograd &amp; Flores 1986).</span><span class="concept-source">Ref: Searle "A Classification of Illocutionary Acts" (1976)</span></span></span>: describing what is, or directing what should be done.</p>
+            <p class="section-subtitle">According to context, the engine applies strategies based on <span class="concept-trigger" data-concept="speech-acts">Speech Act Theory<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--purple-soft); color: var(--purple);">S</span>Searle's Speech Act Taxonomy</span><span class="cp-body">Developed by philosopher John Searle (1976), building on J.L. Austin's "How to Do Things with Words" (1962). Speech acts classify utterances by illocutionary force: what the speaker accomplishes.</span><span class="cp-body">In information systems, this models how business communications create commitments between agents (the Language/Action Perspective, Winograd &amp; Flores 1986).</span><span class="concept-source">Ref: Searle "A Classification of Illocutionary Acts" (1976)</span></span></span>: describing what is, or directing what should be done. <button type="button" class="primer-chip" onclick="openConceptDrawer('speech-acts')" aria-label="Open Searle's taxonomy deep dive">primer: Searle’s five-way taxonomy</button></p>
             <div class="layer-card">
                 <div class="decision-strategy">
                     <div class="speech-acts">
-                        <h4 style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px;">Descriptive (what is) <span class="concept-trigger"  style="border:none;margin-left:4px;"><span class="concept-popover" style="left:0;transform:translateX(0) scale(0.95);"><span class="cp-title">Word-to-World Fit</span><span class="cp-body">These speech acts aim to make words match the world as it is. They report, describe, and express rather than command or commit.</span><span class="concept-source">Ref: Searle's "direction of fit" (1979)</span></span></span></h4>
+                        <h4 style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px;">Descriptive (what is) <span class="concept-trigger" data-concept="direction-of-fit" style="border:none;margin-left:4px;"><span class="concept-popover" style="left:0;transform:translateX(0) scale(0.95);"><span class="cp-title">Word-to-World Fit</span><span class="cp-body">These speech acts aim to make words match the world as it is. They report, describe, and express rather than command or commit.</span><span class="concept-source">Ref: Searle's "direction of fit" (1979)</span></span></span></h4>
                         <div class="speech-act active" onclick="selectSpeechAct(this, 'assertive')"><span class="speech-act-dot descriptive"></span><div><div class="speech-act-label">Assertives</div><div class="speech-act-desc">stating facts, reporting status</div></div></div>
                         <div class="speech-act" onclick="selectSpeechAct(this, 'expressive')"><span class="speech-act-dot descriptive"></span><div><div class="speech-act-label">Expressives</div><div class="speech-act-desc">sentiment, satisfaction signals</div></div></div>
                         <div class="speech-act" onclick="selectSpeechAct(this, 'declarative')"><span class="speech-act-dot descriptive"></span><div><div class="speech-act-label">Declaratives</div><div class="speech-act-desc">defining state changes</div></div></div>
-                        <h4 style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;">Prescriptive (what to do) <span class="concept-trigger"  style="border:none;margin-left:4px;"><span class="concept-popover" style="left:0;transform:translateX(0) scale(0.95);"><span class="cp-title">World-to-Word Fit</span><span class="cp-body">These aim to make the world match the words. They direct action and create obligations, changing reality through utterance.</span><span class="concept-source">Ref: Searle's "direction of fit" (1979)</span></span></span></h4>
+                        <h4 style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 16px; margin-bottom: 8px;">Prescriptive (what to do) <span class="concept-trigger" data-concept="direction-of-fit" style="border:none;margin-left:4px;"><span class="concept-popover" style="left:0;transform:translateX(0) scale(0.95);"><span class="cp-title">World-to-Word Fit</span><span class="cp-body">These aim to make the world match the words. They direct action and create obligations, changing reality through utterance.</span><span class="concept-source">Ref: Searle's "direction of fit" (1979)</span></span></span></h4>
                         <div class="speech-act" onclick="selectSpeechAct(this, 'directive')"><span class="speech-act-dot prescriptive"></span><div><div class="speech-act-label">Directives</div><div class="speech-act-desc">instructing, commanding action</div></div></div>
                         <div class="speech-act" onclick="selectSpeechAct(this, 'commissive')"><span class="speech-act-dot prescriptive"></span><div><div class="speech-act-label">Commissives</div><div class="speech-act-desc">committing, promising outcomes</div></div></div>
                         <button type="button" class="speech-acts-compare-btn" onclick="openSpeechActModal()" aria-haspopup="dialog" aria-controls="speechActModal">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                            <span>Compare all five</span>
-                            <span class="speech-acts-compare-hint">tell them apart</span>
+                            <span>Compare all five speech acts</span>
+                            <span class="speech-acts-compare-hint">4 lenses · 12 examples</span>
                         </button>
                     </div>
                     <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
@@ -2005,15 +2334,25 @@
                         <div class="decision-library-box">
                             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--decision); margin-bottom: 8px;"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
                             <h3>Decision Library</h3>
-                            <p>A curated suite of <span class="concept-trigger"  style="border-color: var(--decision);">decision models<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--decision-soft); color: var(--decision);">D</span>Decision Model and Notation</span><span class="cp-body">DMN is an OMG standard for modelling repeatable business decisions. Contains action axioms: "IF condition THEN action". Separates decision logic from process flow.</span><span class="concept-source">Ref: OMG DMN v1.4; Holtzman "Intelligent Decision Systems" (1989)</span></span></span> and business rules</p>
+                            <p>A curated suite of <span class="concept-trigger" data-concept="dmn" style="border-color: var(--decision);">decision models<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--decision-soft); color: var(--decision);">D</span>Decision Model and Notation</span><span class="cp-body">DMN is an OMG standard for modelling repeatable business decisions. Contains action axioms: "IF condition THEN action". Separates decision logic from process flow.</span><span class="concept-source">Ref: OMG DMN v1.4; Holtzman "Intelligent Decision Systems" (1989)</span></span></span> and business rules</p>
                         </div>
                         <div class="outcome-card"><h4>Outcome Classification</h4><p>Good / Bad outcome evaluation against business objectives</p></div>
                     </div>
                 </div>
+
+                <!-- Language/Action perspective primer -->
+                <div class="la-primer">
+                    <div>
+                        <div class="la-primer-eyebrow">Foundation · why this whole approach exists</div>
+                        <div class="la-primer-title">The Language/Action Perspective</div>
+                        <p class="la-primer-body">Winograd &amp; Flores (1986) argued that the basic unit of cooperative work is not the <em>document</em>, the <em>form</em>, or the <em>data record</em> - it is the <strong>speech act</strong>. Specifically, the request and the promise. Speech-act theory is not an academic curiosity bolted onto this architecture: it is the philosophical bedrock that lets the system answer the single most operationally important question in any organisation - <strong>who currently owes whom what, by when?</strong></p>
+                    </div>
+                    <button type="button" class="la-primer-cta" onclick="openConceptDrawer('language-action')">Read the full primer</button>
+                </div>
             </div>
         </section>
 
-        <div class="layer-connector" aria-hidden="true"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 0v34M8 30l4 4 4-4" stroke-linecap="round"/></svg></div>
+        <div class="layer-connector" aria-hidden="true"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 40V6M8 10l4-4 4 4" stroke-linecap="round"/></svg></div>
         <div class="layer-divider" aria-hidden="true"><span>state changes trigger workflow</span></div>
 
         <section class="section" id="logic">
@@ -2021,7 +2360,7 @@
                 <span class="section-number">03</span>
                 <h2 class="section-title">Content, Business Logic and Intelligence Engine</h2>
             </div>
-            <p class="section-subtitle">A change in state initiates workflow following established algorithms. Decision points gate transitions in an <span class="concept-trigger" >event-driven architecture<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--warning-soft); color: #d97706;">E</span>Event-Driven Architecture</span><span class="cp-body">EDA is a pattern where program flow is determined by events: state changes, messages, or signals. Combined with the Language/Action Perspective (Winograd &amp; Flores, 1986), business interactions become structured "conversations for action".</span><span class="concept-source">Ref: Medina-Mora et al. "Action Workflow" (1992); Auramaki et al. "SAMPO" (1988)</span></span></span>.</p>
+            <p class="section-subtitle">A change in state initiates workflow following established algorithms. Decision points gate transitions in an <span class="concept-trigger" data-concept="eda">event-driven architecture<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--warning-soft); color: #d97706;">E</span>Event-Driven Architecture</span><span class="cp-body">EDA is a pattern where program flow is determined by events: state changes, messages, or signals. Combined with the Language/Action Perspective (Winograd &amp; Flores, 1986), business interactions become structured "conversations for action".</span><span class="concept-source">Ref: Medina-Mora et al. "Action Workflow" (1992); Auramaki et al. "SAMPO" (1988)</span></span></span>. <button type="button" class="primer-chip" onclick="openConceptDrawer('eda')" aria-label="Open event-driven architecture deep dive">primer: event-driven architecture</button> <button type="button" class="primer-chip" onclick="openConceptDrawer('conversation-for-action')" aria-label="Open Conversation for Action deep dive">primer: conversation for action</button></p>
             <div class="layer-card">
                 <div class="flow-annotation">A state change in any entity triggers workflow via established algorithms</div>
                 <div class="flow-canvas">
@@ -2068,7 +2407,7 @@
             </div>
         </section>
 
-        <div class="layer-connector" aria-hidden="true"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 0v34M8 30l4 4 4-4" stroke-linecap="round"/></svg></div>
+        <div class="layer-connector" aria-hidden="true"><svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 40V6M8 10l4-4 4 4" stroke-linecap="round"/></svg></div>
         <div class="layer-divider" aria-hidden="true"><span>dataverse available to intelligence engine</span></div>
 
         <section class="section" id="data">
@@ -2076,7 +2415,7 @@
                 <span class="section-number">04</span>
                 <h2 class="section-title">Data Entities</h2>
             </div>
-            <p class="section-subtitle">With <span class="concept-trigger" >data lakes and warehouses<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--accent-soft); color: var(--accent);">D</span>Data Lake / Warehouse</span><span class="cp-body">A data lake stores raw data in native format at scale. A warehouse stores processed, structured data for analytics. Modern "lakehouse" architectures combine both.</span><span class="concept-source">Ref: Inmon "Building the Data Warehouse" (2005)</span></span></span>, companies build opinionated schema governed by <span class="concept-trigger" >master data management<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--purple-soft); color: var(--purple);">M</span>Master Data Management</span><span class="cp-body">MDM ensures uniformity, accuracy, and accountability of shared data assets. Provides a "single version of the truth" (golden record) by reconciling data across siloed systems.</span><span class="concept-source">Ref: DAMA-DMBOK Guide (2017); Gartner</span></span></span>.</p>
+            <p class="section-subtitle">With <span class="concept-trigger" data-concept="data-lake">data lakes and warehouses<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--accent-soft); color: var(--accent);">D</span>Data Lake / Warehouse</span><span class="cp-body">A data lake stores raw data in native format at scale. A warehouse stores processed, structured data for analytics. Modern "lakehouse" architectures combine both.</span><span class="concept-source">Ref: Inmon "Building the Data Warehouse" (2005)</span></span></span>, companies build opinionated schema governed by <span class="concept-trigger" data-concept="mdm">master data management<span class="concept-popover"><span class="cp-title"><span class="concept-icon" style="background: var(--purple-soft); color: var(--purple);">M</span>Master Data Management</span><span class="cp-body">MDM ensures uniformity, accuracy, and accountability of shared data assets. Provides a "single version of the truth" (golden record) by reconciling data across siloed systems.</span><span class="concept-source">Ref: DAMA-DMBOK Guide (2017); Gartner</span></span></span>.</p>
             <div class="layer-card">
                 <div class="data-grid">
                     <div class="data-entity-card" onclick="toggleExpand(this)"><div class="data-entity-header"><h4>Product</h4><span class="system-badge">ERP / PIM</span></div><div class="data-entity-fields"><div class="data-field">Price</div><div class="data-field">Availability</div><div class="data-field">Attributes</div></div><div class="data-entity-relations"><div class="relation-line">Campaign (via products)</div><div class="relation-line">Content (via product ID)</div><div class="relation-line">Sale/Transaction</div></div></div>
@@ -3131,12 +3470,43 @@
             d.addEventListener('mouseleave', () => document.getElementById('tooltip').classList.remove('visible'));
         });
 
-        // Position concept popovers on hover
+        // Position concept popovers on hover + wire click to deep-dive drawer
+        // Deferred so `conceptDeepDive` (declared later in this script) is initialised first.
+        setTimeout(() => {
         document.querySelectorAll('.concept-trigger').forEach(trigger => {
             const popover = trigger.querySelector('.concept-popover');
+            const conceptId = trigger.dataset.concept;
+
+            // Inject "Read full deep dive" CTA at end of popover (if drawer exists for this concept)
+            if (popover && conceptId && conceptDeepDive[conceptId]) {
+                const cta = document.createElement('span');
+                cta.className = 'cp-cta';
+                cta.innerHTML = 'Read full deep dive <span aria-hidden="true">→</span>';
+                cta.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); openConceptDrawer(conceptId); });
+                popover.appendChild(cta);
+            }
+
+            // Click anywhere on the trigger opens the drawer
+            if (conceptId) {
+                trigger.setAttribute('role', 'button');
+                trigger.setAttribute('tabindex', '0');
+                trigger.setAttribute('aria-haspopup', 'dialog');
+                trigger.addEventListener('click', e => {
+                    // Don't double-fire if click landed on the CTA inside the popover
+                    if (e.target.closest('.cp-cta')) return;
+                    e.preventDefault();
+                    openConceptDrawer(conceptId);
+                });
+                trigger.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openConceptDrawer(conceptId);
+                    }
+                });
+            }
+
             if (!popover) return;
             trigger.addEventListener('mouseenter', () => {
-                // Close any other open popovers
                 document.querySelectorAll('.concept-popover.visible').forEach(p => p.classList.remove('visible'));
                 popover.classList.add('visible');
                 const rect = trigger.getBoundingClientRect();
@@ -3145,7 +3515,6 @@
                 if (left < 16) left = 16;
                 if (left + popW > window.innerWidth - 16) left = window.innerWidth - popW - 16;
                 popover.style.left = left + 'px';
-                // Position above by default, below if no space
                 popover.style.top = '-9999px';
                 requestAnimationFrame(() => {
                     const popH = popover.offsetHeight;
@@ -3158,6 +3527,7 @@
                 popover.classList.remove('visible');
             });
         });
+        }, 0);
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
         document.addEventListener('click', e => { const p = document.getElementById('infoPanel'); if (p.classList.contains('open') && !p.contains(e.target) && !e.target.closest('.activity-chip, .entity-node, .speech-act')) closePanel(); });
 
@@ -3280,6 +3650,284 @@
             const body = document.querySelector('#referencesOverlay .ref-body');
             if (body) body.scrollTop = 0;
         }
+
+        // ============================================================
+        // CONCEPT DEEP-DIVE DRAWER
+        // ============================================================
+        const conceptDeepDive = {
+            'bpm': {
+                eyebrow: 'Discipline', tone: 'var(--accent)',
+                title: 'Business Process Management',
+                subtitle: 'The discipline of treating work itself as a first-class object to be modelled, measured and improved.',
+                body: [
+                    { type: 'p', text: 'BPM is the discipline of <strong>making the work itself visible</strong>. Instead of treating "how we handle a refund" as tribal knowledge, BPM treats it as an object you can draw, measure and change. A process is a coordinated set of activities, executed by people or systems, that produces a business outcome.' },
+                    { type: 'p', text: 'The Experience Layer in this architecture is where BPM meets the human. Each chip on the grid is one <em>atomic activity</em> in a wider process: "Create case" is rarely the whole story, it is a single step in handle-an-enquiry, which is a single step in resolve-a-complaint, which is a single step in retain-a-customer.' },
+                    { type: 'callout', label: 'In this app', text: 'The eight columns are the operational domains where activities live. The activity chips are the unit-of-work BPM exists to model.' },
+                    { type: 'p', text: 'Mature BPM does three things at once: it <strong>describes</strong> what is happening, <strong>prescribes</strong> what should happen, and <strong>monitors</strong> the gap. The interesting question once a process is modelled is no longer "what do we do?" but "where does this break, and what gets blocked when it does?".' },
+                    { type: 'related', items: [['language-action', 'Language/Action perspective'], ['eda', 'Event-driven architecture'], ['dmn', 'Decision Model & Notation']] },
+                    { type: 'sources', items: [
+                        { year: '2018', body: 'Dumas, La Rosa, Mendling, Reijers - <em>Fundamentals of Business Process Management</em>', author: 'Springer', url: 'https://link.springer.com/book/10.1007/978-3-662-56509-4' },
+                        { year: '2003', body: 'Hohpe & Woolf - <a href="https://www.enterpriseintegrationpatterns.com/" target="_blank" rel="noopener">Enterprise Integration Patterns</a>', author: 'Addison-Wesley' }
+                    ] }
+                ]
+            },
+            'speech-acts': {
+                eyebrow: 'Philosophy', tone: 'var(--purple)',
+                title: 'Searle\'s Speech Act Taxonomy',
+                subtitle: 'Five categories of utterance, each with a distinct direction of fit and a different effect on the world.',
+                body: [
+                    { type: 'p', text: 'Speech-act theory starts with a deceptively simple observation by J.L. Austin in the 1950s: <em>some sentences do not describe the world, they change it</em>. "I name this ship the Queen Elizabeth" is not true or false. It either works (the ship is now named) or it misfires (you had no authority to name it).' },
+                    { type: 'p', text: 'John Searle systematised this in 1976 into five categories, each defined by what the speaker is <strong>doing</strong> in saying something:' },
+                    { type: 'example', lines: [
+                        { speaker: 'Assertive', text: '"Your balance is £42." Reports a fact. World already is that way.' },
+                        { speaker: 'Directive', text: '"Please cancel my subscription." Tries to make the listener act.' },
+                        { speaker: 'Commissive', text: '"We\'ll refund you by Friday." Binds the speaker to a future act.' },
+                        { speaker: 'Expressive', text: '"I\'m really sorry." Conveys psychological state about a fact.' },
+                        { speaker: 'Declarative', text: '"You\'re hired." Changes institutional reality by being said (with authority).' }
+                    ] },
+                    { type: 'callout', label: 'Why it matters here', text: 'Once you can classify an utterance, you can route it. Assertives become reads on entities. Commissives become rows in a commitment ledger with SLA clocks. Directives become workflow triggers. Sentiment lives in expressives. Declaratives need authority checks.' },
+                    { type: 'p', text: 'The taxonomy gives a software system a principled answer to "what should happen now?" - one that does not require natural-language understanding of every possible phrasing, only correct routing of the act.' },
+                    { type: 'related', items: [['direction-of-fit', 'Direction of fit'], ['language-action', 'Language/Action perspective'], ['felicity', 'Felicity conditions']] },
+                    { type: 'sources', items: [
+                        { year: '1962', body: '<a href="https://global.oup.com/academic/product/how-to-do-things-with-words-9780198245537" target="_blank" rel="noopener">How to Do Things with Words</a>', author: 'J.L. Austin' },
+                        { year: '1969', body: '<a href="https://www.cambridge.org/core/books/speech-acts/D2D7B03E472C8A390ED60B86E08640E7" target="_blank" rel="noopener">Speech Acts: An Essay in the Philosophy of Language</a>', author: 'John R. Searle' },
+                        { year: '1976', body: '<a href="https://www.jstor.org/stable/4166848" target="_blank" rel="noopener">A Classification of Illocutionary Acts</a>', author: 'Searle, in Language in Society' }
+                    ] }
+                ]
+            },
+            'direction-of-fit': {
+                eyebrow: 'Distinction', tone: 'var(--purple)',
+                title: 'Direction of Fit',
+                subtitle: 'Two arrows, four positions, one of the most useful filters when classifying any utterance.',
+                body: [
+                    { type: 'p', text: 'Direction of fit asks a single question: <strong>when speaker and world disagree, which one is supposed to change?</strong>' },
+                    { type: 'example', lines: [
+                        { speaker: 'word -> world', text: 'Words are supposed to match the world. If the bank says you have £42 and you actually have £40, the bank statement is wrong. (Assertives, expressives.)' },
+                        { speaker: 'world -> word', text: 'World is supposed to match the words. If a manager says "the fee is waived" and the ledger still shows the fee, the ledger needs updating. (Directives, commissives.)' },
+                        { speaker: 'both', text: 'Declaratives change the world by being said. The words BECOME the new world: "you\'re fired", "case closed", "marriage solemnised".' },
+                        { speaker: 'none', text: 'Expressives presuppose the fact and emote about it. No fitting in either direction is required.' }
+                    ] },
+                    { type: 'p', text: 'Why is this so useful? Because it cuts the five categories down to a single binary that an operator can apply in seconds: <em>does this utterance ask the listener to update their model of the world, or does it ask the listener to do something to the world?</em>' },
+                    { type: 'callout', label: 'In this app', text: 'The map diagram in Lens 1 of the speech-act modal plots all five acts on these two axes. Try the playground in Lens 4 to feel how quickly direction-of-fit triages an unknown utterance.' },
+                    { type: 'related', items: [['speech-acts', 'Searle\'s taxonomy'], ['felicity', 'Felicity conditions']] },
+                    { type: 'sources', items: [
+                        { year: '1979', body: '<a href="https://www.cambridge.org/core/books/expression-and-meaning/AC939BA0F70D7BC85D7B73304B5C4D03" target="_blank" rel="noopener">Expression and Meaning</a>, ch. 1', author: 'John R. Searle' },
+                        { year: '1953', body: 'Anscombe - <em>Intention</em> (the shopping-list thought experiment that introduced the idea informally)', author: 'Harvard University Press' }
+                    ] }
+                ]
+            },
+            'language-action': {
+                eyebrow: 'Foundation · why this whole approach exists', tone: 'var(--purple)',
+                title: 'The Language/Action Perspective',
+                subtitle: 'The argument that cooperative work is, at root, a structured exchange of speech acts - not a flow of documents or data.',
+                body: [
+                    { type: 'p', text: 'In 1986 Terry Winograd and Fernando Flores published <em>Understanding Computers and Cognition</em>. Its central, then-heretical claim: <strong>the basic unit of cooperative work is not the document, the form or the data record - it is the speech act</strong>. Specifically, the request and the promise.' },
+                    { type: 'p', text: 'Their argument: when two people coordinate to get anything done, the underlying structure is almost always the same loop:' },
+                    { type: 'example', lines: [
+                        { speaker: '1. Request', text: 'A asks B to do something. ("Can you refund this charge?")' },
+                        { speaker: '2. Promise', text: 'B commits to a course of action. ("I\'ll process it by Friday.")' },
+                        { speaker: '3. Performance', text: 'B reports completion. ("Done, payment is on its way.")' },
+                        { speaker: '4. Acceptance', text: 'A acknowledges or rejects. ("Thanks, received.")' }
+                    ] },
+                    { type: 'callout', label: 'The consequence', text: 'If your software models the documents but not the underlying request/promise loop, it will be unable to answer the most operationally important question in any organisation: <em>who currently owes whom what, and by when?</em>' },
+                    { type: 'p', text: 'This is the philosophical bedrock of every "commitment ledger", "case management" and "workflow" pattern that came after. It is also the reason this architecture starts from speech acts: the Experience Layer captures requests and emits promises; the Logic Layer is the bookkeeping that keeps those obligations honest; the Data Layer is the durable record of which promises have been kept.' },
+                    { type: 'p', text: 'The perspective is best understood in contrast with its rivals: data-flow modelling (treats organisations as pipelines moving information), object-oriented analysis (treats them as collections of entities with state) and process-modelling (treats them as activities in sequence). All three are useful, but none of them answers <em>who is obliged to whom</em>. Speech-act modelling does.' },
+                    { type: 'related', items: [['speech-acts', 'Searle\'s taxonomy'], ['conversation-for-action', 'Conversation for Action'], ['demo', 'DEMO (Dietz)'], ['felicity', 'Felicity conditions']] },
+                    { type: 'sources', items: [
+                        { year: '1986', body: '<a href="https://archive.org/details/understandingcom0000wino" target="_blank" rel="noopener">Understanding Computers and Cognition</a>', author: 'Terry Winograd & Fernando Flores' },
+                        { year: '1992', body: '<a href="https://dl.acm.org/doi/10.1145/143457.143465" target="_blank" rel="noopener">The Action Workflow Approach to Workflow Management Technology</a>', author: 'Medina-Mora, Winograd, Flores & Flores - CSCW' },
+                        { year: '2006', body: '<a href="https://link.springer.com/book/10.1007/3-540-33149-2" target="_blank" rel="noopener">Enterprise Ontology: Theory and Methodology</a>', author: 'Jan L.G. Dietz' }
+                    ] }
+                ]
+            },
+            'conversation-for-action': {
+                eyebrow: 'Pattern', tone: 'var(--purple)',
+                title: 'Conversation for Action',
+                subtitle: 'A four-phase state machine that captures the structure of any coordinated work-getting-done exchange.',
+                body: [
+                    { type: 'p', text: 'A Conversation for Action (CfA) is the canonical state machine introduced by Winograd & Flores. It treats the whole "I asked you to do a thing and you did it" exchange as a finite set of states with explicit transitions.' },
+                    { type: 'p', text: 'The four phases - <strong>preparation</strong> (request is formed), <strong>negotiation</strong> (terms agreed), <strong>performance</strong> (work happens), <strong>acceptance</strong> (closed) - each contain specific speech acts that move the conversation forward. Counter-offers, withdrawals and renegotiations are all explicit, named transitions rather than ad-hoc states.' },
+                    { type: 'callout', label: 'Operational pay-off', text: 'Any CfA can be in one of about a dozen states. That means a workflow engine, a case manager or a CRM can show at any moment exactly where a commitment lives - and what the next legitimate move is.' },
+                    { type: 'p', text: 'Operationalised, the CfA becomes the <strong>ActionWorkflow loop</strong> (Medina-Mora et al., 1992), which is the direct ancestor of every modern case-management product. Most of them have lost the original vocabulary but kept the shape.' },
+                    { type: 'related', items: [['language-action', 'Language/Action perspective'], ['demo', 'DEMO']] },
+                    { type: 'sources', items: [
+                        { year: '1986', body: '<a href="https://archive.org/details/understandingcom0000wino" target="_blank" rel="noopener">Understanding Computers and Cognition</a>, ch. 5', author: 'Winograd & Flores' },
+                        { year: '1992', body: '<a href="https://dl.acm.org/doi/10.1145/143457.143465" target="_blank" rel="noopener">The Action Workflow Approach</a>', author: 'Medina-Mora et al.' }
+                    ] }
+                ]
+            },
+            'felicity': {
+                eyebrow: 'Precondition', tone: 'var(--warning)',
+                title: 'Felicity Conditions',
+                subtitle: 'The contextual preconditions that must hold for a speech act to actually succeed - even if the words are spoken correctly.',
+                body: [
+                    { type: 'p', text: 'Austin observed that performative utterances cannot be true or false - but they can <strong>misfire</strong>. The conditions under which they go through (versus misfire) are called <em>felicity conditions</em>. Four categories matter operationally:' },
+                    { type: 'example', lines: [
+                        { speaker: 'Authority', text: 'Does the speaker have the standing to perform this act? Only a judge sentences; only a manager waives a fee; only the account-holder cancels.' },
+                        { speaker: 'Sincerity', text: 'Does the speaker intend what the act asserts? A promise made with no intent to fulfil it has happened, but felicitously failed.' },
+                        { speaker: 'Ability', text: 'Is the speaker actually able to do what they are committing to? A promise to refund money you cannot move is infelicitous.' },
+                        { speaker: 'Mutual understanding', text: 'Do both parties recognise the act for what it is? "Sure, whatever" may or may not constitute consent.' }
+                    ] },
+                    { type: 'callout', label: 'In software', text: 'Felicity conditions become explicit pre-flight checks. Before a refund commissive writes to the commitment ledger, the system asks: does this agent have refund authority for this amount? Is funds-available? Is the customer ID valid? Each is a felicity gate.' },
+                    { type: 'p', text: 'This is where the philosophy stops being academic and starts saving you from production incidents. A commitment that should never have been made is much more expensive than a request that was simply rejected.' },
+                    { type: 'related', items: [['speech-acts', 'Searle\'s taxonomy'], ['language-action', 'Language/Action perspective']] },
+                    { type: 'sources', items: [
+                        { year: '1962', body: '<a href="https://global.oup.com/academic/product/how-to-do-things-with-words-9780198245537" target="_blank" rel="noopener">How to Do Things with Words</a>, lectures II-IV', author: 'J.L. Austin' },
+                        { year: '1969', body: '<a href="https://www.cambridge.org/core/books/speech-acts/D2D7B03E472C8A390ED60B86E08640E7" target="_blank" rel="noopener">Speech Acts</a>, ch. 3', author: 'John R. Searle' }
+                    ] }
+                ]
+            },
+            'demo': {
+                eyebrow: 'Method', tone: 'var(--decision)',
+                title: 'DEMO: Design & Engineering Methodology for Organizations',
+                subtitle: 'Jan Dietz\'s enterprise-modelling method, built entirely on speech-act transactions rather than data flows or process boxes.',
+                body: [
+                    { type: 'p', text: 'DEMO is the closest mature, published method to what this architecture is trying to do. It treats an organisation as a network of <strong>actors</strong> performing <strong>transactions</strong>. Each transaction is a structured sequence of coordination acts (request, promise, state, accept) carrying production acts in their middle.' },
+                    { type: 'p', text: 'Dietz argues that organisations have an "ontological essence" that is independent of the technology used to implement them. That essence is a transaction network. Email, paper forms, SAP, voice calls - these are all just different substrates for the same underlying commitment loop.' },
+                    { type: 'callout', label: 'Why it is useful', text: 'DEMO gives you a way to model the parts of an organisation that survive a technology rebuild. If your speech-act model is correct, you can change the front end, the back end and the middleware without losing the operational logic.' },
+                    { type: 'related', items: [['language-action', 'Language/Action perspective'], ['conversation-for-action', 'Conversation for Action']] },
+                    { type: 'sources', items: [
+                        { year: '2006', body: '<a href="https://link.springer.com/book/10.1007/3-540-33149-2" target="_blank" rel="noopener">Enterprise Ontology: Theory and Methodology</a>', author: 'Jan L.G. Dietz' }
+                    ] }
+                ]
+            },
+            'dmn': {
+                eyebrow: 'Standard', tone: 'var(--decision)',
+                title: 'Decision Model and Notation (DMN)',
+                subtitle: 'OMG\'s open standard for separating business decisions from the processes that execute them.',
+                body: [
+                    { type: 'p', text: 'DMN exists for one reason: <strong>decisions change much more often than processes</strong>. Pricing rules, eligibility criteria, risk thresholds and discount tiers get tweaked weekly. If those decisions are buried inside process diagrams or hard-coded in services, every change becomes a code change.' },
+                    { type: 'p', text: 'DMN splits the world into <strong>decision logic</strong> (declarative tables of "IF condition THEN action") and <strong>decision requirements</strong> (a graph showing which decisions feed into which). Business analysts edit the tables; engineers wire the graph; the runtime evaluates both.' },
+                    { type: 'example', lines: [
+                        { speaker: 'Inputs', text: 'customer_tier, order_value, shipping_country' },
+                        { speaker: 'Rule 1', text: 'IF tier = "gold" AND order_value > 100 THEN free_shipping = true' },
+                        { speaker: 'Rule 2', text: 'IF country IN restricted_list THEN free_shipping = false' },
+                        { speaker: 'Output', text: 'free_shipping (with a deterministic policy when rules conflict)' }
+                    ] },
+                    { type: 'callout', label: 'In this app', text: 'The Decision Library box in the Strategy Layer is a DMN-style repository. Each strategy is a decision model that can be edited, versioned and tested independently of the workflow that uses it.' },
+                    { type: 'related', items: [['eda', 'Event-driven architecture'], ['bpm', 'Business Process Management']] },
+                    { type: 'sources', items: [
+                        { year: '2023', body: '<a href="https://www.omg.org/spec/DMN/1.4/About-DMN" target="_blank" rel="noopener">OMG DMN specification v1.4</a>', author: 'Object Management Group' },
+                        { year: '1989', body: 'Holtzman - <em>Intelligent Decision Systems</em>', author: 'Addison-Wesley' }
+                    ] }
+                ]
+            },
+            'eda': {
+                eyebrow: 'Architecture', tone: 'var(--warning)',
+                title: 'Event-Driven Architecture',
+                subtitle: 'Systems composed of producers, brokers and consumers that communicate exclusively through immutable event records.',
+                body: [
+                    { type: 'p', text: 'In a request-response system, A calls B and waits. B has to be available, know about A, and respond in a useful time window. In an event-driven system, A <strong>publishes</strong> an event ("OrderPlaced") to a broker, and any number of consumers can react independently - now or later.' },
+                    { type: 'p', text: 'The win is decoupling. The team that owns the inventory service does not need to know which downstream services need to learn about a new order, and the email service can be deployed and redeployed without breaking the order pipeline.' },
+                    { type: 'example', lines: [
+                        { speaker: 'OrderPlaced event', text: '{ order_id: 4392, customer_id: 7811, total: 80.00 }' },
+                        { speaker: '-> Inventory', text: 'reserves stock' },
+                        { speaker: '-> Billing', text: 'creates invoice' },
+                        { speaker: '-> Email', text: 'sends confirmation' },
+                        { speaker: '-> Analytics', text: 'updates conversion dashboard' }
+                    ] },
+                    { type: 'callout', label: 'Pairs naturally with speech acts', text: 'A logged speech act - especially a commissive or declarative - is a perfect event. It is immutable, time-stamped, contains intent, and downstream systems can react however they need. Combine the two and you get a workflow that is both auditable and decoupled.' },
+                    { type: 'related', items: [['language-action', 'Language/Action perspective'], ['conversation-for-action', 'Conversation for Action'], ['bpm', 'Business Process Management']] },
+                    { type: 'sources', items: [
+                        { year: '2003', body: '<a href="https://www.enterpriseintegrationpatterns.com/" target="_blank" rel="noopener">Enterprise Integration Patterns</a>', author: 'Gregor Hohpe & Bobby Woolf' },
+                        { year: '1988', body: 'Auramaki, Lehtinen, Lyytinen - <em>A Speech-Act-Based Office Modeling Approach</em>', author: 'ACM TOIS' }
+                    ] }
+                ]
+            },
+            'data-lake': {
+                eyebrow: 'Storage', tone: 'var(--accent)',
+                title: 'Data Lake & Warehouse',
+                subtitle: 'Two complementary patterns for storing data at scale: raw and structured.',
+                body: [
+                    { type: 'p', text: 'A <strong>data warehouse</strong> stores processed, well-modelled data optimised for analytical queries. Schemas are designed up front. Loading data requires transforming it to fit. Query performance is excellent. Changing the model is painful.' },
+                    { type: 'p', text: 'A <strong>data lake</strong> stores raw data in its native format. Schemas are inferred on read. Loading is cheap; querying needs more work. New use cases are easy to onboard because the raw material is preserved.' },
+                    { type: 'p', text: 'Modern systems blend the two as <strong>lakehouses</strong>: raw storage with a metadata layer that lets warehouse-style queries run on top. The point is to stop choosing between flexibility and performance.' },
+                    { type: 'callout', label: 'In this app', text: 'The Data Layer assumes a lakehouse-style substrate. Entities (customer, order, case) have governed schemas. Source events flow in raw and get conformed on the way out.' },
+                    { type: 'related', items: [['mdm', 'Master Data Management'], ['eda', 'Event-driven architecture']] },
+                    { type: 'sources', items: [
+                        { year: '2005', body: 'Inmon - <em>Building the Data Warehouse</em>', author: 'Wiley' },
+                        { year: '2020', body: 'Armbrust et al. - <a href="https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf" target="_blank" rel="noopener">Lakehouse: A New Generation of Open Platforms</a>', author: 'CIDR' }
+                    ] }
+                ]
+            },
+            'mdm': {
+                eyebrow: 'Governance', tone: 'var(--purple)',
+                title: 'Master Data Management',
+                subtitle: 'The practice of reconciling the multiple, conflicting versions of an entity that always accumulate across an organisation\'s systems.',
+                body: [
+                    { type: 'p', text: 'Every organisation past a certain size has the same customer recorded differently in five places: a CRM record, a billing record, a support record, a marketing list, a partner extract. MDM exists to make one of those the <em>golden record</em> and to define how the others get reconciled to it.' },
+                    { type: 'p', text: 'The work is mostly unglamorous: matching rules, survivorship rules, stewardship workflows, identifier mapping. The pay-off is enormous: every downstream system can trust that "customer 7811" refers to the same person.' },
+                    { type: 'callout', label: 'Why this matters for speech acts', text: 'A commissive aimed at the wrong customer is worse than no commissive at all. Felicity conditions include "the act references the correct entity"; MDM is the unglamorous plumbing that makes that condition checkable.' },
+                    { type: 'related', items: [['data-lake', 'Data Lake / Warehouse'], ['felicity', 'Felicity conditions']] },
+                    { type: 'sources', items: [
+                        { year: '2017', body: 'DAMA International - <em>DAMA-DMBOK: Data Management Body of Knowledge</em>', author: 'Technics Publications' }
+                    ] }
+                ]
+            }
+        };
+
+        function openConceptDrawer(id) {
+            const data = conceptDeepDive[id];
+            if (!data) { console.warn('No concept deep dive for', id); return; }
+            const drawer = document.getElementById('cdDrawer');
+            const overlay = document.getElementById('cdOverlay');
+            document.getElementById('cdEyebrowText').textContent = data.eyebrow;
+            document.querySelector('#cdEyebrow .cd-eyebrow-dot').style.background = data.tone;
+            document.getElementById('cdEyebrow').style.color = data.tone;
+            document.getElementById('cdTitle').textContent = data.title;
+            document.getElementById('cdSubtitle').textContent = data.subtitle || '';
+
+            const body = document.getElementById('cdBody');
+            body.innerHTML = '';
+            (data.body || []).forEach(block => {
+                let html = '';
+                if (block.type === 'p') {
+                    html = `<div class="cd-section"><p>${block.text}</p></div>`;
+                } else if (block.type === 'callout') {
+                    html = `<div class="cd-callout"><span class="cd-callout-label">${block.label}</span><p>${block.text}</p></div>`;
+                } else if (block.type === 'example') {
+                    const lines = block.lines.map(l => `<div><span class="ex-speaker">${l.speaker}</span> <span class="ex-utterance">${l.text}</span></div>`).join('');
+                    html = `<div class="cd-example">${lines}</div>`;
+                } else if (block.type === 'related') {
+                    const chips = block.items.map(([rid, label]) => `<button type="button" class="cd-related-chip" onclick="openConceptDrawer('${rid}')">${label}</button>`).join('');
+                    html = `<div class="cd-section"><span class="cd-section-label">Related concepts</span><div class="cd-related">${chips}</div></div>`;
+                } else if (block.type === 'sources') {
+                    const items = block.items.map(s => `<div class="cd-source-item"><span class="cd-source-year">${s.year}</span><div class="cd-source-body">${s.body}<span class="cd-source-author">${s.author || ''}</span></div></div>`).join('');
+                    html = `<div class="cd-section"><span class="cd-section-label">Primary sources</span><div class="cd-sources">${items}</div></div>`;
+                } else if (block.type === 'where') {
+                    const items = block.items.map((t, i) => `<div class="cd-where-item"><span class="cd-where-num">${String(i+1).padStart(2,'0')}</span><span class="cd-where-text">${t}</span></div>`).join('');
+                    html = `<div class="cd-section"><span class="cd-section-label">Where it appears here</span><div class="cd-where">${items}</div></div>`;
+                }
+                body.insertAdjacentHTML('beforeend', html);
+            });
+            // Scroll body to top
+            body.scrollTop = 0;
+
+            // Open
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+            drawer.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.querySelector('.cd-close')?.focus(), 50);
+        }
+        function closeConceptDrawer() {
+            const drawer = document.getElementById('cdDrawer');
+            const overlay = document.getElementById('cdOverlay');
+            if (!drawer) return;
+            drawer.classList.remove('open');
+            drawer.setAttribute('aria-hidden', 'true');
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+        // ESC closes drawer
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                const d = document.getElementById('cdDrawer');
+                if (d && d.classList.contains('open')) closeConceptDrawer();
+            }
+        });
 
         const sections = ['experience', 'decisions', 'logic', 'data'];
         const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting && currentView === 'detail') { const id = entry.target.id; document.querySelectorAll('.header-nav button').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(id.slice(0,4)))); } }); }, { threshold: 0.3 });
